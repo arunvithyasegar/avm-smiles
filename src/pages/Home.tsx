@@ -58,8 +58,8 @@ const StatCard = ({ value, suffix = '', label, delay = 0, started }: { value: nu
             className="relative group"
         >
             <div className="absolute inset-0 bg-gradient-to-br from-primary/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-sm" />
-            <div className="relative p-6 border-l border-white/10 hover:border-primary/50 transition-colors duration-500">
-                <div className="text-5xl font-display font-medium text-white mb-1 tabular-nums">
+            <div className="relative p-4 border-l border-white/10 hover:border-primary/50 transition-colors duration-500 min-w-0 overflow-hidden">
+                <div className="text-4xl font-display font-medium text-white mb-1 tabular-nums truncate">
                     {count}{suffix}
                 </div>
                 <div className="text-[9px] uppercase tracking-[0.2em] text-white/30 font-bold">{label}</div>
@@ -224,8 +224,8 @@ const HomeHero = () => {
                                 <div className="grid grid-cols-2 gap-0">
                                     <StatCard value={200} suffix="+" label="Clinics Opened" delay={0.5} started={statsStarted} />
                                     <StatCard value={15} suffix="+" label="Cities" delay={0.7} started={statsStarted} />
-                                    <StatCard value={50000} suffix="+" label="Patients Served" delay={0.9} started={statsStarted} />
-                                    <StatCard value={20} suffix="+" label="Years Experience" delay={1.1} started={statsStarted} />
+                                    <StatCard value={50} suffix="K+" label="Patients Served" delay={0.9} started={statsStarted} />
+                                    <StatCard value={20} suffix="+" label="Years Exp." delay={1.1} started={statsStarted} />
                                 </div>
 
                                 {/* Footer */}
