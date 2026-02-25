@@ -1,6 +1,6 @@
 # AVMSmiles — Dental Wellness Platform
 
-**India's Future of Dentistry · Cloud & AI Powered DSO Network**
+India's Future of Dentistry · Cloud & AI Powered DSO Network
 
 [![React](https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=white)](https://react.dev)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.8-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org)
@@ -470,6 +470,6 @@ This codebase is proprietary. Unauthorized copying, distribution, or modificatio
 
 ---
 
-*Owned by Dr. A. Velumani (Thyrocare Founder) · Promoted by Dr. Kunal Shet (MDS, MBA) & Dr. Riddhi Rathi Shet (MDS)*
+Owned by Dr. A. Velumani (Thyrocare Founder) · Promoted by Dr. Kunal Shet (MDS, MBA) & Dr. Riddhi Rathi Shet (MDS)
 
 `200+ Clinics` · `15+ Cities` · `50K+ Patients Served` · `Cloud & AI Powered`
