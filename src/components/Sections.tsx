@@ -15,81 +15,105 @@ import 'swiper/css/pagination';
 
 export const AboutSection = () => {
     const navigate = useNavigate();
-    return (
-        <section className="section-padding bg-off-white">
-            <div className="max-w-7xl mx-auto">
-                <SectionHeading
-                    subtitle="About Us"
-                    title="Shaping the Future of Dentistry with Innovation, Precision, and Timeless Design"
-                />
 
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-16 mb-32">
-                    <div>
-                        <h3 className="text-sm font-bold uppercase tracking-widest mb-6">Our Vision</h3>
-                        <p className="text-charcoal/60 text-sm leading-relaxed">
-                            To redefine modern dentistry by creating inspiring, sustainable, and functional spaces that shape the future of oral health.
-                        </p>
-                    </div>
-                    <div>
-                        <h3 className="text-sm font-bold uppercase tracking-widest mb-6">Our Mission</h3>
-                        <p className="text-charcoal/60 text-sm leading-relaxed">
-                            To deliver innovative, patient-focused dental solutions that blend aesthetics, efficiency, and environmental responsibility.
-                        </p>
-                    </div>
-                    <div>
-                        <h3 className="text-sm font-bold uppercase tracking-widest mb-6">Core Value</h3>
-                        <p className="text-charcoal/60 text-sm leading-relaxed">
-                            To uphold innovation, sustainability, excellence, and collaboration in every treatment, ensuring timeless results and meaningful impact.
+    const pillars = [
+        {
+            label: 'OUR VISION',
+            text: 'To redefine modern dentistry by creating inspiring, sustainable, and functional spaces that shape the future of oral health.',
+            border: 'border-primary/20 hover:border-primary/70',
+            glow: 'from-primary/10 to-transparent',
+        },
+        {
+            label: 'OUR MISSION',
+            text: 'To deliver innovative, patient-focused dental solutions that blend aesthetics, efficiency, and environmental responsibility.',
+            border: 'border-neon/20 hover:border-neon/70',
+            glow: 'from-neon/8 to-transparent',
+        },
+        {
+            label: 'CORE VALUE',
+            text: 'Innovation, sustainability, excellence, and collaboration in every treatment — ensuring timeless results and meaningful impact.',
+            border: 'border-secondary/20 hover:border-secondary/70',
+            glow: 'from-secondary/15 to-transparent',
+        },
+    ];
+
+    return (
+        <section className="section-padding bg-deep relative overflow-hidden">
+            {/* Cyber grid + ambient glows */}
+            <div className="absolute inset-0 cyber-grid opacity-20" />
+            <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-primary/8 rounded-full blur-[160px] pointer-events-none" />
+            <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-neon/5 rounded-full blur-[120px] pointer-events-none" />
+
+            <div className="max-w-7xl mx-auto relative z-10">
+                {/* Header */}
+                <div className="mb-14">
+                    <span className="cyber-badge mb-5 inline-block">About Us</span>
+                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-end">
+                        <h2 className="display-text text-4xl md:text-6xl text-white leading-tight">
+                            SHAPING THE<br />
+                            <span className="text-transparent bg-clip-text hero-headline-gradient">FUTURE</span> OF<br />
+                            DENTISTRY
+                        </h2>
+                        <p className="text-white/40 text-sm leading-relaxed max-w-md">
+                            At AVM Smiles, we believe dental care is more than just treating teeth — it is about crafting experiences, fostering connections, and leaving a lasting impact.
                         </p>
                     </div>
                 </div>
 
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
-                    <div className="lg:col-span-4">
-                        <div className="space-y-12">
-                            <p className="text-charcoal/70 leading-relaxed italic">
-                                At AVM Smiles, we believe dental care is more than just treating teeth—it's about crafting experiences, fostering connections, and leaving a lasting impact.
-                            </p>
-                            <div className="aspect-[3/4] overflow-hidden">
-                                <img
-                                    src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?q=80&w=1000&auto=format&fit=crop"
-                                    alt="Dental Interior"
-                                    className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700"
-                                    referrerPolicy="no-referrer"
-                                />
-                            </div>
-                        </div>
+                {/* Pillar cards */}
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-px bg-white/5 mb-px">
+                    {pillars.map((p, i) => (
+                        <motion.div
+                            key={i}
+                            initial={{ opacity: 0, y: 20 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            transition={{ delay: i * 0.1 }}
+                            className={cn(
+                                'group relative bg-deep p-8 border-t-2 transition-all duration-500 cursor-default',
+                                p.border
+                            )}
+                        >
+                            <div className={cn('absolute inset-0 bg-gradient-to-b opacity-0 group-hover:opacity-100 transition-opacity duration-500', p.glow)} />
+                            <span className="text-[9px] font-mono font-bold tracking-[0.25em] text-white/30 mb-6 block relative z-10">{p.label}</span>
+                            <p className="text-white/60 text-sm leading-relaxed relative z-10">{p.text}</p>
+                        </motion.div>
+                    ))}
+                </div>
+
+                {/* Image + stats mosaic */}
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-px bg-white/5 mb-12">
+                    <div className="lg:col-span-4 overflow-hidden">
+                        <img
+                            src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?q=80&w=1000&auto=format&fit=crop"
+                            alt="Dental Interior"
+                            className="w-full h-64 lg:h-full object-cover grayscale hover:grayscale-0 transition-all duration-700 hover:scale-105"
+                            referrerPolicy="no-referrer"
+                        />
                     </div>
-                    <div className="lg:col-span-4">
-                        <div className="aspect-square overflow-hidden mb-12">
-                            <img
-                                src="https://images.unsplash.com/photo-1598256989800-fe5f95da9787?q=80&w=1000&auto=format&fit=crop"
-                                alt="Modern Equipment"
-                                className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700"
-                                referrerPolicy="no-referrer"
-                            />
-                        </div>
-                        <p className="text-sm text-charcoal/60 leading-relaxed">
-                            With a deep commitment to creativity, sustainability, and functionality, our expert team transforms ideas into extraordinary dental environments.
-                        </p>
+                    <div className="lg:col-span-4 overflow-hidden">
+                        <img
+                            src="https://images.unsplash.com/photo-1598256989800-fe5f95da9787?q=80&w=1000&auto=format&fit=crop"
+                            alt="Modern Equipment"
+                            className="w-full h-64 lg:h-full object-cover grayscale hover:grayscale-0 transition-all duration-700 hover:scale-105"
+                            referrerPolicy="no-referrer"
+                        />
                     </div>
-                    <div className="lg:col-span-4">
-                        <div className="space-y-12">
-                            <div className="aspect-[4/3] overflow-hidden">
-                                <img
-                                    src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?q=80&w=1000&auto=format&fit=crop"
-                                    alt="Patient Care"
-                                    className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700"
-                                    referrerPolicy="no-referrer"
-                                />
-                            </div>
-                            <p className="text-sm text-charcoal/60 leading-relaxed">
-                                From visionary clinic designs to groundbreaking dental technologies, we seamlessly blend artistry with practicality. Every treatment we undertake is a testament to our passion for excellence.
-                            </p>
-                            <div className="flex gap-4">
-                                <Button variant="primary" showArrow={false} onClick={() => { navigate('/about'); window.scrollTo(0, 0); }}>More About Us</Button>
-                                <Button variant="outline" showArrow={false} onClick={() => { navigate('/services'); window.scrollTo(0, 0); }}>Our Services</Button>
-                            </div>
+                    <div className="lg:col-span-4 bg-charcoal p-8 flex flex-col justify-between min-h-64">
+                        <div className="space-y-6">
+                            {[
+                                { v: '500+', l: 'Clinics Across India' },
+                                { v: '98%', l: 'Patient Satisfaction' },
+                                { v: '20+', l: 'Years of Excellence' },
+                            ].map((s, i) => (
+                                <div key={i} className="border-l-2 border-primary/40 pl-4">
+                                    <div className="text-3xl font-display font-medium text-white">{s.v}</div>
+                                    <div className="text-[9px] font-mono text-white/30 uppercase tracking-[0.2em]">{s.l}</div>
+                                </div>
+                            ))}
+                        </div>
+                        <div className="flex gap-3 flex-wrap mt-6">
+                            <Button variant="secondary" showArrow={false} className="text-xs" onClick={() => { navigate('/about'); window.scrollTo(0, 0); }}>About Us</Button>
+                            <Button variant="outline" showArrow={false} className="border-white/20 text-white text-xs" onClick={() => { navigate('/services'); window.scrollTo(0, 0); }}>Services</Button>
                         </div>
                     </div>
                 </div>
@@ -101,55 +125,67 @@ export const AboutSection = () => {
 export const ServicesGrid = ({ limit }: { limit?: number }) => {
     const navigate = useNavigate();
     const services = [
-        { name: "Invisible Aligners", desc: "Straighten your teeth discreetly with clear, removable aligners.", icon: Zap, image: "https://images.unsplash.com/photo-1559757148-5c350d0d3c56?q=80&w=1000&auto=format&fit=crop" },
-        { name: "Dental Implants", desc: "Permanent, natural-looking solutions for missing teeth.", icon: ShieldCheck, image: "https://images.unsplash.com/photo-1606811971618-4486d14f3f99?q=80&w=1000&auto=format&fit=crop" },
-        { name: "Smile Design", desc: "Comprehensive cosmetic treatments for your perfect smile.", icon: Heart, image: "https://images.unsplash.com/photo-1598256989800-fe5f95da9787?q=80&w=1000&auto=format&fit=crop" },
-        { name: "Root Canal", desc: "Painless, high-precision treatments to save your natural teeth.", icon: Zap, image: "https://images.unsplash.com/photo-1606811841689-23dfddce3e95?q=80&w=1000&auto=format&fit=crop" },
-        { name: "Orthodontics", desc: "Expert corrective treatments for misaligned teeth and jaws.", icon: Users, image: "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?q=80&w=1000&auto=format&fit=crop" },
-        { name: "Pediatric Care", desc: "Gentle, friendly dental care specifically for children.", icon: Award, image: "https://images.unsplash.com/photo-1581594693702-fbdc51b2763b?q=80&w=1000&auto=format&fit=crop" },
+        { name: "Invisible Aligners", desc: "Straighten your teeth discreetly with clear, removable aligners.", icon: Zap, image: "https://images.unsplash.com/photo-1559757148-5c350d0d3c56?q=80&w=1000&auto=format&fit=crop", tag: "COSMETIC" },
+        { name: "Dental Implants", desc: "Permanent, natural-looking solutions for missing teeth.", icon: ShieldCheck, image: "https://images.unsplash.com/photo-1606811971618-4486d14f3f99?q=80&w=1000&auto=format&fit=crop", tag: "RESTORATIVE" },
+        { name: "Smile Design", desc: "Comprehensive cosmetic treatments for your perfect smile.", icon: Heart, image: "https://images.unsplash.com/photo-1598256989800-fe5f95da9787?q=80&w=1000&auto=format&fit=crop", tag: "COSMETIC" },
+        { name: "Root Canal", desc: "Painless, high-precision treatments to save your natural teeth.", icon: Zap, image: "https://images.unsplash.com/photo-1606811841689-23dfddce3e95?q=80&w=1000&auto=format&fit=crop", tag: "PRECISION" },
+        { name: "Orthodontics", desc: "Expert corrective treatments for misaligned teeth and jaws.", icon: Users, image: "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?q=80&w=1000&auto=format&fit=crop", tag: "ALIGNMENT" },
+        { name: "Pediatric Care", desc: "Gentle, friendly dental care specifically for children.", icon: Award, image: "https://images.unsplash.com/photo-1581594693702-fbdc51b2763b?q=80&w=1000&auto=format&fit=crop", tag: "FAMILY" },
     ];
 
     const displayServices = limit ? services.slice(0, limit) : services;
 
     return (
-        <section className="section-padding bg-white">
-            <div className="max-w-7xl mx-auto">
-                <div className="flex flex-col md:flex-row justify-between items-end mb-20 gap-8">
-                    <SectionHeading
-                        subtitle="Our Services"
-                        title="Bringing Dental Visions to Life with Precision & Creativity"
-                    />
-                    <Button variant="outline" onClick={() => { navigate('/services'); window.scrollTo(0, 0); }}>All Services</Button>
+        <section className="section-padding bg-charcoal relative overflow-hidden">
+            <div className="absolute inset-0 cyber-grid opacity-20" />
+            <div className="absolute top-0 left-1/4 w-96 h-96 bg-primary/10 rounded-full blur-[120px] pointer-events-none" />
+            <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-neon/5 rounded-full blur-[120px] pointer-events-none" />
+
+            <div className="max-w-7xl mx-auto relative z-10">
+                <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-14 gap-8">
+                    <div>
+                        <span className="cyber-badge mb-4 inline-block">Our Services</span>
+                        <h2 className="display-text text-4xl md:text-6xl text-white leading-tight">
+                            PRECISION<br />
+                            <span className="text-transparent bg-clip-text hero-headline-gradient">TREATMENTS</span>
+                        </h2>
+                    </div>
+                    <Button variant="outline" className="border-white/20 text-white hover:bg-white hover:text-charcoal flex-shrink-0" onClick={() => { navigate('/services'); window.scrollTo(0, 0); }}>All Services →</Button>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12">
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-white/5">
                     {displayServices.map((service, idx) => (
                         <motion.div
                             key={idx}
                             initial={{ opacity: 0, y: 30 }}
                             whileInView={{ opacity: 1, y: 0 }}
-                            transition={{ delay: idx * 0.1 }}
-                            className="group cursor-pointer"
+                            transition={{ delay: idx * 0.08 }}
+                            className="group cursor-pointer bg-charcoal relative overflow-hidden p-8"
                             onClick={() => { navigate('/services'); window.scrollTo(0, 0); }}
                         >
-                            <div className="aspect-[4/3] overflow-hidden mb-8 relative">
+                            <div className="absolute inset-0 bg-gradient-to-br from-primary/0 to-primary/0 group-hover:from-primary/10 group-hover:to-neon/5 transition-all duration-500" />
+                            <div className="absolute top-0 left-0 w-0 group-hover:w-full h-[1px] bg-gradient-to-r from-primary to-neon transition-all duration-500" />
+
+                            <div className="aspect-video overflow-hidden mb-6 relative">
                                 <img
                                     src={service.image}
                                     alt={service.name}
-                                    className="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-110 transition-all duration-700"
+                                    className="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700"
                                     referrerPolicy="no-referrer"
                                 />
-                                <div className="absolute top-6 left-6 bg-white p-3">
-                                    <service.icon className="w-5 h-5 text-primary" />
-                                </div>
+                                <span className="absolute top-3 left-3 text-[8px] font-mono font-bold tracking-[0.2em] text-neon border border-neon/30 bg-black/60 backdrop-blur-sm px-2 py-1">
+                                    {service.tag}
+                                </span>
                             </div>
-                            <div className="flex justify-between items-start mb-4">
-                                <h3 className="text-2xl font-medium uppercase tracking-tight">{service.name}</h3>
+
+                            <div className="w-8 h-8 border border-white/10 group-hover:border-primary/50 flex items-center justify-center mb-4 transition-colors duration-300">
+                                <service.icon className="w-4 h-4 text-white/40 group-hover:text-primary transition-colors duration-300" />
                             </div>
-                            <p className="text-charcoal/60 text-sm leading-relaxed mb-6">
-                                {service.desc}
-                            </p>
-                            <div className="w-full h-[1px] bg-charcoal/10 group-hover:bg-primary transition-colors" />
+
+                            <h3 className="text-base font-display font-medium uppercase tracking-tight text-white mb-2 group-hover:text-primary transition-colors duration-300">{service.name}</h3>
+                            <p className="text-white/40 text-xs leading-relaxed">{service.desc}</p>
+
+                            <div className="absolute bottom-0 left-0 w-0 group-hover:w-full h-[1px] bg-gradient-to-r from-neon to-primary transition-all duration-500 delay-100" />
                         </motion.div>
                     ))}
                 </div>
