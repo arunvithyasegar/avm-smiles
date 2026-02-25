@@ -1,0 +1,5 @@
+﻿src/App.tsx(78,8): error TS2578: Unused '@ts-expect-error' directive.
+src/components/TreatmentsSection.tsx(164,63): error TS2339: Property 'info' does not exist on type '{ name: string; } | { name: string; info: string; }'.
+  Property 'info' does not exist on type '{ name: string; }'.
+src/components/TreatmentsSection.tsx(166,71): error TS2339: Property 'info' does not exist on type '{ name: string; } | { name: string; info: string; }'.
+  Property 'info' does not exist on type '{ name: string; }'.

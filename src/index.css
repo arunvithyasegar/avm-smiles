@@ -1,0 +1,253 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --color-primary: #E31E24;
+  --color-secondary: #3B3B98;
+  --color-charcoal: #0A0A0F;
+  --color-off-white: #F5F5F0;
+  --color-accent: #D97706;
+  --color-neon: #00F0FF;
+  --color-neon-pink: #FF006E;
+  --color-neon-green: #39FF14;
+  --color-deep: #05050A;
+}
+
+@layer base {
+  body {
+    @apply bg-off-white text-charcoal font-sans antialiased overflow-x-hidden select-none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+  }
+
+  @media (hover: hover) {
+    body, a, button, select, input {
+      cursor: none !important;
+    }
+  }
+}
+
+.glass {
+  @apply backdrop-blur-xl bg-white/40 border border-white/10;
+}
+
+.pill-button {
+  @apply rounded-none px-8 py-4 transition-all duration-500 flex items-center gap-3 font-bold uppercase tracking-widest text-[10px];
+}
+
+.section-padding {
+  @apply py-32 px-6 md:px-12 lg:px-24;
+}
+
+.display-text {
+  @apply font-display font-medium tracking-tight leading-[1.1];
+}
+
+.editorial-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 24px;
+}
+
+/* ─── Futuristic Utilities ──────────────────────────────── */
+
+/* Neon glow effects */
+.neon-glow {
+  box-shadow: 0 0 20px rgba(0, 240, 255, 0.15), 0 0 60px rgba(0, 240, 255, 0.05);
+}
+.neon-glow-strong {
+  box-shadow: 0 0 30px rgba(0, 240, 255, 0.3), 0 0 80px rgba(0, 240, 255, 0.1), inset 0 0 20px rgba(0, 240, 255, 0.05);
+}
+.neon-glow-red {
+  box-shadow: 0 0 20px rgba(227, 30, 36, 0.2), 0 0 60px rgba(227, 30, 36, 0.08);
+}
+
+/* Cyber grid background */
+.cyber-grid {
+  background-image:
+    linear-gradient(rgba(0, 240, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 240, 255, 0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+.cyber-grid-dense {
+  background-image:
+    linear-gradient(rgba(0, 240, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 240, 255, 0.05) 1px, transparent 1px);
+  background-size: 30px 30px;
+}
+
+/* Scan line overlay */
+.scan-lines::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 240, 255, 0.01) 2px,
+    rgba(0, 240, 255, 0.01) 4px
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Holographic gradient */
+.holo-gradient {
+  background: linear-gradient(135deg,
+    rgba(0, 240, 255, 0.1) 0%,
+    rgba(59, 59, 152, 0.1) 25%,
+    rgba(227, 30, 36, 0.1) 50%,
+    rgba(0, 240, 255, 0.1) 75%,
+    rgba(59, 59, 152, 0.1) 100%
+  );
+  background-size: 300% 300%;
+  animation: holo-shift 8s ease infinite;
+}
+
+/* Glass card - dark futuristic */
+.glass-dark {
+  background: rgba(10, 10, 15, 0.8);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(0, 240, 255, 0.1);
+}
+
+.glass-neon {
+  background: rgba(10, 10, 15, 0.6);
+  backdrop-filter: blur(30px);
+  border: 1px solid rgba(0, 240, 255, 0.15);
+  box-shadow: 0 0 30px rgba(0, 240, 255, 0.05), inset 0 1px 0 rgba(0, 240, 255, 0.1);
+}
+
+/* Futuristic border glow */
+.border-glow {
+  position: relative;
+}
+.border-glow::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  background: linear-gradient(135deg, rgba(0, 240, 255, 0.3), transparent, rgba(227, 30, 36, 0.3));
+  z-index: -1;
+  filter: blur(1px);
+}
+
+/* Pulse ring animation */
+.pulse-ring {
+  animation: pulse-ring 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Data stream animation */
+.data-stream {
+  background: linear-gradient(180deg, transparent 0%, rgba(0, 240, 255, 0.05) 50%, transparent 100%);
+  background-size: 100% 200%;
+  animation: data-flow 3s linear infinite;
+}
+
+/* Text glow */
+.text-glow {
+  text-shadow: 0 0 20px rgba(0, 240, 255, 0.5), 0 0 40px rgba(0, 240, 255, 0.2);
+}
+.text-glow-red {
+  text-shadow: 0 0 20px rgba(227, 30, 36, 0.5), 0 0 40px rgba(227, 30, 36, 0.2);
+}
+
+/* Futuristic tag/badge */
+.cyber-badge {
+  @apply font-mono text-[10px] uppercase tracking-widest px-4 py-2;
+  background: rgba(0, 240, 255, 0.05);
+  border: 1px solid rgba(0, 240, 255, 0.2);
+  color: rgb(0, 240, 255);
+}
+
+@layer utilities {
+  @keyframes gradient-x {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+  .animate-gradient-x {
+    background-size: 200% 200%;
+    animation: gradient-x 3s ease infinite;
+  }
+
+  @keyframes holo-shift {
+    0%, 100% { background-position: 0% 50%; }
+    25% { background-position: 100% 0%; }
+    50% { background-position: 100% 100%; }
+    75% { background-position: 0% 100%; }
+  }
+
+  @keyframes pulse-ring {
+    0% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.1); }
+    100% { opacity: 1; transform: scale(1); }
+  }
+
+  @keyframes data-flow {
+    0% { background-position: 0% 0%; }
+    100% { background-position: 0% -200%; }
+  }
+
+  @keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+  .animate-marquee {
+    animation: marquee 30s linear infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+  }
+  .animate-float {
+    animation: float 4s ease-in-out infinite;
+  }
+
+  @keyframes scan {
+    0% { transform: translateY(-100%); }
+    100% { transform: translateY(100vh); }
+  }
+  .animate-scan {
+    animation: scan 8s linear infinite;
+  }
+}
+
+/* ── Hero-specific utility classes (avoids inline styles) ── */
+.hero-headline-gradient {
+  background-image: linear-gradient(90deg, #E31E24, #ff6b6b, #E31E24);
+  background-size: 200%;
+  animation: gradient-x 3s ease infinite;
+}
+
+.hero-stats-border {
+  background: linear-gradient(135deg, rgba(0,240,255,0.2), transparent, rgba(227,30,36,0.2));
+  padding: 1px;
+  border-radius: 2px;
+}
+
+.hero-stats-border-inner {
+  width: 100%;
+  height: 100%;
+  background: rgba(10, 10, 15, 0.6);
+  border-radius: 2px;
+}
+
+.hero-orb {
+  position: absolute;
+  border-radius: 9999px;
+  pointer-events: none;
+  filter: blur(60px);
+  opacity: 0.15;
+}
+.hero-orb-red   { background: radial-gradient(circle, rgba(227,30,36,0.8), transparent); }
+.hero-orb-blue  { background: radial-gradient(circle, rgba(59,59,152,0.8), transparent); }
+.hero-orb-neon  { background: radial-gradient(circle, rgba(0,240,255,0.5), transparent); }

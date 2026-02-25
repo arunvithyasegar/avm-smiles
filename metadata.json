@@ -1,0 +1,5 @@
+{
+  "name": "AVM Smiles",
+  "description": "AVM Smiles - Editorial Architectural Dental Design. World-class dental care mentored by Dr. A Velumani, blending precision, creativity, and advanced clinical expertise.",
+  "requestFramePermissions": ["geolocation"]
+}
