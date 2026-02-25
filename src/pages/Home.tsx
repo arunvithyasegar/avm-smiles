@@ -103,7 +103,7 @@ const HomeHero = () => {
     }, []);
 
     return (
-        <section ref={ref} className="relative h-screen flex items-center overflow-hidden bg-charcoal">
+        <section ref={ref} className="relative min-h-screen flex items-start md:items-center overflow-x-hidden bg-charcoal pt-24 md:pt-0">
             {/* Parallax background */}
             <motion.div className="absolute inset-0 z-0" style={{ y }}>
                 <img
@@ -130,20 +130,20 @@ const HomeHero = () => {
             <div className="absolute inset-0 z-[1] cyber-grid opacity-30" />
 
             {/* Content */}
-            <motion.div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-24 relative z-10 w-full" style={{ opacity }}>
+            <motion.div className="max-w-7xl mx-auto px-5 md:px-12 lg:px-24 relative z-10 w-full py-10 md:py-0" style={{ opacity }}>
                 {/* Top badge */}
                 <motion.div
                     initial={{ opacity: 0, y: -20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.6 }}
-                    className="mb-12 flex items-center gap-6"
+                    className="mb-6 md:mb-12 flex items-center gap-4 flex-wrap"
                 >
                     <LiveIndicator />
-                    <div className="h-px flex-1 max-w-xs bg-gradient-to-r from-white/20 to-transparent" />
-                    <span className="cyber-badge">Est. 2020 · India's Future of Dentistry</span>
+                    <div className="h-px flex-1 max-w-xs bg-gradient-to-r from-white/20 to-transparent hidden sm:block" />
+                    <span className="cyber-badge hidden sm:inline-block">Est. 2020 · India's Future of Dentistry</span>
                 </motion.div>
 
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-end">
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 md:gap-12 items-start lg:items-end">
                     <div className="lg:col-span-8">
                         <motion.div
                             initial={{ opacity: 0, y: 40 }}
@@ -151,7 +151,7 @@ const HomeHero = () => {
                             transition={{ duration: 0.9, delay: 0.1 }}
                         >
                             {/* Main headline with gradient */}
-                            <h1 className="display-text text-6xl md:text-[110px] text-white mb-8 leading-[0.95]">
+                            <h1 className="display-text text-[2.5rem] sm:text-5xl md:text-[110px] text-white mb-4 md:mb-8 leading-[0.95]">
                                 DESIGNING<br />
                                 THE FUTURE<br />
                                 <span className="relative inline-block">
@@ -165,7 +165,7 @@ const HomeHero = () => {
                                 initial={{ opacity: 0 }}
                                 animate={{ opacity: 1 }}
                                 transition={{ duration: 0.8, delay: 0.4 }}
-                                className="text-white/50 text-lg md:text-xl max-w-lg mb-12 leading-relaxed font-light"
+                                className="text-white/50 text-base md:text-xl max-w-lg mb-6 md:mb-12 leading-relaxed font-light"
                             >
                                 Innovators in dentistry and patient care. We craft bold, inspired smiles with precision and creativity. <span className="text-white/80">Build the future with us.</span>
                             </motion.p>
@@ -174,18 +174,18 @@ const HomeHero = () => {
                                 initial={{ opacity: 0, y: 20 }}
                                 animate={{ opacity: 1, y: 0 }}
                                 transition={{ duration: 0.6, delay: 0.6 }}
-                                className="flex flex-wrap gap-4"
+                                className="flex flex-col sm:flex-row flex-wrap gap-3"
                             >
                                 <Button
                                     variant="secondary"
-                                    className="px-10 py-5 neon-glow-red"
+                                    className="w-full sm:w-auto px-8 py-4 neon-glow-red"
                                     onClick={() => { navigate('/contact'); window.scrollTo(0, 0); }}
                                 >
                                     Book A Consultation
                                 </Button>
                                 <Button
                                     variant="outline"
-                                    className="px-10 py-5 border-white/20 text-white hover:bg-white hover:text-charcoal backdrop-blur-sm"
+                                    className="w-full sm:w-auto px-8 py-4 border-white/20 text-white hover:bg-white hover:text-charcoal backdrop-blur-sm"
                                     onClick={() => { navigate('/services'); window.scrollTo(0, 0); }}
                                 >
                                     Explore Services
@@ -195,7 +195,7 @@ const HomeHero = () => {
                     </div>
 
                     {/* Stats panel */}
-                    <div className="lg:col-span-4">
+                    <div className="lg:col-span-4 w-full">
                         <motion.div
                             initial={{ opacity: 0, x: 40 }}
                             animate={{ opacity: 1, x: 0 }}
@@ -241,9 +241,9 @@ const HomeHero = () => {
                 </div>
             </motion.div>
 
-            {/* Scroll indicator */}
+            {/* Scroll indicator — desktop only */}
             <motion.div
-                className="absolute bottom-10 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-3"
+                className="absolute bottom-10 left-1/2 -translate-x-1/2 z-10 flex-col items-center gap-3 hidden md:flex"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ delay: 1.5 }}

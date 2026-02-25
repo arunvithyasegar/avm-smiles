@@ -7,9 +7,9 @@ export const Footer = () => {
     const navigate = useNavigate();
 
     return (
-        <footer className="bg-charcoal text-white pt-32 pb-12 px-6">
+        <footer className="bg-charcoal text-white pt-16 md:pt-32 pb-10 px-5 md:px-6">
             <div className="max-w-7xl mx-auto">
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-16 mb-32">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 md:gap-16 mb-12 md:mb-32">
                     <div className="lg:col-span-4">
                         <Logo onClick={() => navigate('/')} className="mb-12" />
                         <p className="text-white/40 text-sm leading-relaxed max-w-xs mb-6">
@@ -99,7 +99,7 @@ export const Footer = () => {
                     </div>
                 </div>
 
-                <div className="border-t border-white/10 pt-12 flex flex-col md:flex-row justify-between items-center gap-8 text-[10px] uppercase tracking-widest font-bold text-white/20">
+                <div className="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-[10px] uppercase tracking-widest font-bold text-white/20">
                     <p>© 2026 Flexalign Private Limited. All rights reserved.</p>
                     <div className="flex gap-8">
                         <a href="#" className="hover:text-white transition-colors">Privacy Policy</a>
